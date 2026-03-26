@@ -1,0 +1,82 @@
+.page { }
+.title { font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.column {
+  background: rgba(30,41,59,0.5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.colHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.colLabel { font-size: 13px; font-weight: 600; color: var(--text); }
+
+.colCount {
+  background: rgba(255,255,255,0.07);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 12px;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 10px 0;
+}
+
+.tab, .tabActive {
+  flex: 1;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  transition: all 0.15s;
+}
+
+.tabActive {
+  background: rgba(99,102,241,0.15);
+  color: var(--accent-light);
+  border-color: rgba(99,102,241,0.3);
+}
+
+.dropzone {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 120px;
+  transition: background 0.15s;
+}
+
+.dragOver { background: rgba(99,102,241,0.05); }
+
+.dragging { opacity: 0.85; transform: rotate(1deg); }
+
+.empty {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  padding: 20px 0;
+}

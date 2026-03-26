@@ -1,0 +1,157 @@
+.wrapper {
+  position: relative;
+  min-height: 100vh;
+}
+
+.dashboardBg {
+  pointer-events: none;
+  user-select: none;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(15, 23, 42, 0.7);
+  pointer-events: none;
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 16px 20px;
+  width: 280px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  pointer-events: all;
+  transform: translateX(-50%);
+}
+
+.tooltipStep {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.tooltipTitle {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.tooltipBody {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.tooltipActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.backBtn {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.backBtn:hover { color: var(--text); }
+
+.nextBtn {
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius-btn);
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nextBtn:hover { opacity: 0.9; }
+
+.skipLink2 {
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 0;
+  margin-left: auto;
+}
+
+.skipLink2:hover { color: var(--text); text-decoration: underline; }
+
+/* Center modal */
+.centerModal {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 32px 36px;
+  width: 480px;
+  max-width: 90vw;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  pointer-events: all;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modalTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.modalBody {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.form { display: flex; flex-direction: column; gap: 6px; }
+
+.label {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+.input { width: 100%; }
+
+.primaryBtn {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius-btn);
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.15s;
+  margin-top: 4px;
+}
+
+.primaryBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+.primaryBtn:hover:not(:disabled) { opacity: 0.9; }
+
+.skipLink {
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  padding: 0;
+}
+
+.skipLink:hover { text-decoration: underline; color: var(--text); }
