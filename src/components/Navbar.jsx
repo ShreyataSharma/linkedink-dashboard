@@ -29,6 +29,7 @@ export default function Navbar() {
         <NavLink to="/dashboard"  data-nav="dashboard"  className={({ isActive }) => isActive ? styles.active : ''}>Dashboard</NavLink>
         <NavLink to="/kanban"     data-nav="kanban"     className={({ isActive }) => isActive ? styles.active : ''}>Kanban</NavLink>
         <NavLink to="/analytics"  data-nav="analytics"  className={({ isActive }) => isActive ? styles.active : ''}>Analytics</NavLink>
+        <NavLink to="/profile"    data-nav="profile"    className={({ isActive }) => isActive ? styles.active : ''}>Profile</NavLink>
       </div>
       <div className={styles.right}>
         {email && <span className={styles.email}>{email}</span>}

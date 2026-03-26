@@ -67,6 +67,22 @@ ALTER TABLE template_revisions ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "own templates" ON templates FOR ALL USING (auth.uid() = user_id);
 CREATE POLICY "own contacts" ON contacts FOR ALL USING (auth.uid() = user_id);
 CREATE POLICY "own revisions" ON template_revisions FOR ALL USING (auth.uid() = user_id);
+
+-- User profile (one row per user)
+CREATE TABLE user_profiles (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE UNIQUE,
+  resume_text TEXT,             -- parsed text from PDF upload, not the file itself
+  linkedin_url TEXT,
+  goal TEXT,                    -- finding_job | startup | network | fundraising | bd
+  goal_detail TEXT,             -- short free text elaboration
+  elevator_pitch TEXT,          -- 2-3 sentences about who you are
+  talking_points TEXT,          -- optional topics user enjoys discussing
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+ALTER TABLE user_profiles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "own profile" ON user_profiles FOR ALL USING (auth.uid() = user_id);
 */
 
 import { createClient } from '@supabase/supabase-js'

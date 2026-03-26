@@ -12,6 +12,7 @@ import Dashboard from './pages/Dashboard'
 import Kanban from './pages/Kanban'
 import ContactDetail from './pages/ContactDetail'
 import Analytics from './pages/Analytics'
+import Profile from './pages/Profile'
 
 const HIDE_NAV = ['/login', '/signup', '/onboarding']
 
@@ -35,6 +36,7 @@ function AppRoutes({ session }) {
         <Route path="/kanban" element={<ProtectedRoute><Kanban /></ProtectedRoute>} />
         <Route path="/contacts/:id" element={<ProtectedRoute><ContactDetail /></ProtectedRoute>} />
         <Route path="/analytics" element={<ProtectedRoute><Analytics /></ProtectedRoute>} />
+        <Route path="/profile"   element={<ProtectedRoute><Profile /></ProtectedRoute>} />
 
         <Route path="/" element={session
           ? (localStorage.getItem('linkedink_dashboard_tutorial_complete') === 'true'
